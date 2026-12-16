@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>College Bus Management | Account</title><link rel="stylesheet" href="style.css">
+</head>
+<body class="login-page">
+<main class="login-shell">
+<section class="login-brand">
+ <div class="brand-mark">🚌</div><p class="eyebrow">SMART CAMPUS TRANSPORT</p>
+ <h1>College Bus<br>Management System</h1>
+ <p class="brand-sub">A simple way to stay connected with your college commute.</p>
+ <div class="brand-points"><span>✓ Student and driver accounts</span><span>✓ Bus and route assignment</span><span>✓ Driver delay notifications</span></div>
+ <div class="brand-foot">PYTHON FLASK · MONGODB ATLAS</div>
+</section>
+<section class="login-side"><div class="login-card">
+ <div class="small-logo">🚌 <b>CampusRide</b></div>
+ <p class="eyebrow blue-text">WELCOME</p><h2 id="formTitle">Sign in to your account</h2>
+ <p class="muted" id="formSubtitle">Sign in as a student or driver.</p>
+ <div class="role-tabs" id="userRoleTabs">
+  <button class="role-tab active" data-role="student" type="button">Student</button>
+  <button class="role-tab" data-role="driver" type="button">Driver</button>
+ </div>
+ <form id="accountForm">
+  <div id="registrationFields" hidden></div>
+  <label for="email">Email address</label><input id="email" type="email" autocomplete="username" required placeholder="you@example.com">
+  <label for="password">Password</label><div class="password-wrap"><input id="password" type="password" autocomplete="current-password" required><button type="button" id="togglePassword">Show</button></div>
+  <button class="primary-btn full" id="submitButton" type="submit">Sign in <span>→</span></button><p id="formMessage" class="error" role="alert"></p>
+ </form>
+ <p class="switch-line" id="switchLine"><span id="switchPrompt">New here?</span> <button type="button" class="text-link" id="switchMode">Create an account</button></p>
+ <div class="admin-entry" id="adminEntry"><span>Administrator?</span> <button type="button" class="text-link" id="adminMode">Admin login</button></div>
+ <div class="admin-entry" id="backEntry" hidden><button type="button" class="text-link" id="backToAccount">Back to account login</button></div>
+ <p class="security-note" id="adminHint" hidden>Administrator access uses the predefined administrator credentials.</p>
+</div></section>
+</main><script src="login.js"></script>
+</body></html>
