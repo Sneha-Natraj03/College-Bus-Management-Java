@@ -3,10 +3,22 @@ requireRole("admin");
 let busCache = [];
 
 // Convert timestamps to Indian Standard Time (IST)
+
 function formatIndianTime(value) {
   if (!value) return "—";
 
-  const date = new Date(value);
+  let timestamp = value;
+
+  // Treat timestamps without a timezone as UTC
+  if (
+    typeof timestamp === "string" &&
+    /^\d{4}-\d{2}-\d{2}T/.test(timestamp) &&
+    !/(Z|[+-]\d{2}:?\d{2})$/i.test(timestamp)
+  ) {
+    timestamp += "Z";
+  }
+
+  const date = new Date(timestamp);
 
   if (Number.isNaN(date.getTime())) {
     return String(value);
@@ -23,6 +35,7 @@ function formatIndianTime(value) {
     hour12: true
   }).format(date);
 }
+
 
 async function loadAdmin() {
   const adminMessage = document.getElementById("adminMessage");
