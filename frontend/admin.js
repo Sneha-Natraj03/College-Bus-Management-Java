@@ -1,5 +1,28 @@
+
 requireRole("admin");
 let busCache = [];
+
+// Convert timestamps to Indian Standard Time (IST)
+function formatIndianTime(value) {
+  if (!value) return "—";
+
+  const date = new Date(value);
+
+  if (Number.isNaN(date.getTime())) {
+    return String(value);
+  }
+
+  return new Intl.DateTimeFormat("en-IN", {
+    timeZone: "Asia/Kolkata",
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+    hour12: true
+  }).format(date);
+}
 
 async function loadAdmin() {
   const adminMessage = document.getElementById("adminMessage");
@@ -34,12 +57,12 @@ async function loadAdmin() {
       ).join("");
 
     document.getElementById("updateRows").innerHTML = updates.map(u =>
-      `<tr><td>${esc(u.busNumber)}</td><td>${esc(u.route)}</td><td>${esc(u.driverName)}</td><td>${u.status === "DELAYED" ? '<span class="tag danger">Delayed</span>' : u.status === "JOURNEY_STARTED" ? '<span class="tag">Journey started</span>' : '<span class="tag">On time</span>'}</td><td>${esc(u.reason || "—")}</td><td>${esc(u.updatedAt)}</td></tr>`
+      `<tr><td>${esc(u.busNumber)}</td><td>${esc(u.route)}</td><td>${esc(u.driverName)}</td><td>${u.status === "DELAYED" ? '<span class="tag danger">Delayed</span>' : u.status === "JOURNEY_STARTED" ? '<span class="tag">Journey started</span>' : '<span class="tag">On time</span>'}</td><td>${esc(u.reason || "—")}</td><td>${esc(formatIndianTime(u.updatedAt))}</td></tr>`
     ).join("") || '<tr><td colspan="6">No driver updates yet.</td></tr>';
 
     document.getElementById("activityRows").innerHTML = activity.map(a => {
       const isBoarding = a.eventType === "STUDENT_BOARDED";
-      return `<tr><td>${isBoarding ? "Student boarded" : "Journey started"}</td><td>${esc(isBoarding ? a.studentName : a.driverName)}</td><td>${esc(a.usn || "—")}</td><td>${esc(a.busNumber)}</td><td>${esc(a.route)}</td><td>${esc(a.boardingPoint || "—")}</td><td>${esc(a.createdAt)}</td></tr>`;
+      return `<tr><td>${isBoarding ? "Student boarded" : "Journey started"}</td><td>${esc(isBoarding ? a.studentName : a.driverName)}</td><td>${esc(a.usn || "—")}</td><td>${esc(a.busNumber)}</td><td>${esc(a.route)}</td><td>${esc(a.boardingPoint || "—")}</td><td>${esc(formatIndianTime(a.createdAt))}</td></tr>`;
     }).join("") || '<tr><td colspan="7">No boarding or journey activity yet.</td></tr>';
 
     if (adminMessage) adminMessage.textContent = "";
