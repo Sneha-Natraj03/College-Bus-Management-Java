@@ -1,12 +1,221 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Administrator Dashboard</title><link rel="stylesheet" href="style.css"></head><body class="app-shell">
-<aside class="sidebar" id="sidebar"><a class="brand"><span>🚌</span> CampusRide</a><nav class="nav"><a class="active" href="admin.html">⌂ &nbsp; Overview</a><a href="#buses">▣ &nbsp; Bus management</a><a href="#students">♙ &nbsp; Students</a><a href="#drivers">♧ &nbsp; Drivers</a><a href="#updates">◷ &nbsp; Driver updates</a><a href="#activity">♢ &nbsp; Boarding & journey activity</a></nav><div class="side-bottom"><small>ADMINISTRATOR ACCOUNT</small><button class="logout" id="logoutBtn">↪ Logout</button></div></aside>
-<main class="main"><header class="topbar"><div><button class="mobile-menu" id="menuBtn">☰</button><h1>Administrator Dashboard</h1><p>Manage buses, routes and driver assignments.</p></div><div class="date-chip" id="dateTime"></div></header>
-<section class="grid"><article class="stat"><small>TOTAL BUSES</small><strong id="busCount">0</strong><em>Database records</em></article><article class="stat"><small>STUDENTS</small><strong id="studentCount">0</strong><em>Registered accounts</em></article><article class="stat"><small>DRIVERS</small><strong id="driverCount">0</strong><em>Registered accounts</em></article><article class="stat"><small>RECENT UPDATES</small><strong id="updateCount">0</strong><em>Driver reports</em></article></section>
-<div class="split"><section class="panel" id="buses"><h2>Add a bus</h2><form id="busForm"><label for="newBus">Bus number</label><input id="newBus" placeholder="KA-01-ZZ-0001" required><label for="newRoute">Route name</label><input id="newRoute" placeholder="Basavanagudi - College" required><button class="primary-btn" type="submit">Add bus</button><p class="error" id="busMessage"></p></form></section>
-<section class="panel"><h2>Assign bus to route and driver</h2><form id="assignForm"><label for="assignBus">Bus</label><select id="assignBus" required><option value="">Select bus</option></select><label for="assignRoute">Route</label><input id="assignRoute" placeholder="Enter route name" required><label for="driverEmailInput">Driver email</label><input id="driverEmailInput" type="email" placeholder="registered-driver@example.com" required><button class="primary-btn" type="submit">Save assignment</button><p class="error" id="assignMessage"></p></form></section></div>
-<section class="panel"><h2>Bus management</h2><p>All registered buses, routes and assigned drivers.</p><div class="table-wrap"><table><thead><tr><th>Bus number</th><th>Route</th><th>Driver name</th><th>Driver email</th></tr></thead><tbody id="busRows"></tbody></table></div></section>
-<section class="panel" id="students"><h2>Student management</h2><p>Complete registered student details.</p><div class="table-wrap"><table><thead><tr><th>Student name</th><th>USN</th><th>Email</th><th>Mobile</th><th>Department</th><th>Semester</th><th>Boarding point</th><th>Assigned bus</th><th>Assign bus</th></tr></thead><tbody id="studentRows"></tbody></table></div></section>
-<section class="panel" id="drivers"><h2>Driver management</h2><p>Complete registered driver details and bus assignment.</p><div class="table-wrap"><table><thead><tr><th>Driver name</th><th>Registration no.</th><th>Email</th><th>Mobile</th><th>Assigned bus</th></tr></thead><tbody id="driverRows"></tbody></table></div></section>
-<section class="panel" id="updates"><h2>Latest driver updates</h2><div class="table-wrap"><table><thead><tr><th>Bus</th><th>Route</th><th>Driver</th><th>Status</th><th>Delay reason</th><th>Time</th></tr></thead><tbody id="updateRows"></tbody></table></div></section>
-<section class="panel" id="activity"><h2>Student boarding and journey activity</h2><p>Live activity reported by students and drivers.</p><div class="table-wrap"><table><thead><tr><th>Activity</th><th>Student / Driver</th><th>USN</th><th>Bus</th><th>Route</th><th>Boarding point</th><th>Time</th></tr></thead><tbody id="activityRows"></tbody></table></div></section>
-<p class="error" id="adminMessage"></p></main><script src="common.js"></script><script src="admin.js"></script></body></html>
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Administrator Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <a class="brand"><span>🚌</span> CampusRide</a>
+
+    <nav class="nav">
+      <a class="active" href="admin.html">⌂ &nbsp; Overview</a>
+      <a href="#buses">▣ &nbsp; Bus management</a>
+      <a href="#students">♙ &nbsp; Students</a>
+      <a href="#drivers">♧ &nbsp; Drivers</a>
+      <a href="#updates">◷ &nbsp; Driver updates</a>
+      <a href="#activity">♢ &nbsp; Boarding & journey activity</a>
+    </nav>
+
+    <div class="side-bottom">
+      <small>ADMINISTRATOR ACCOUNT</small>
+      <button class="logout" id="logoutBtn">↪ Logout</button>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div>
+        <button class="mobile-menu" id="menuBtn">☰</button>
+        <h1>Administrator Dashboard</h1>
+        <p>Manage buses, routes and driver assignments.</p>
+      </div>
+      <div class="date-chip" id="dateTime"></div>
+    </header>
+
+    <section class="grid">
+      <article class="stat">
+        <small>TOTAL BUSES</small>
+        <strong id="busCount">0</strong>
+        <em>Database records</em>
+      </article>
+
+      <article class="stat">
+        <small>STUDENTS</small>
+        <strong id="studentCount">0</strong>
+        <em>Registered accounts</em>
+      </article>
+
+      <article class="stat">
+        <small>DRIVERS</small>
+        <strong id="driverCount">0</strong>
+        <em>Registered accounts</em>
+      </article>
+
+      <article class="stat">
+        <small>RECENT UPDATES</small>
+        <strong id="updateCount">0</strong>
+        <em>Driver reports</em>
+      </article>
+    </section>
+
+    <div class="split">
+
+      <section class="panel" id="buses">
+        <h2>Add a bus</h2>
+
+        <form id="busForm">
+          <label for="newBus">Bus number</label>
+          <input id="newBus" placeholder="KA-01-ZZ-0001" required>
+
+          <label for="newRoute">Route name</label>
+          <input id="newRoute" placeholder="Basavanagudi - College" required>
+
+          <button class="primary-btn" type="submit">Add bus</button>
+          <p class="error" id="busMessage"></p>
+        </form>
+      </section>
+
+      <section class="panel">
+        <h2>Assign bus to route and driver</h2>
+
+        <form id="assignForm">
+          <label for="assignBus">Bus</label>
+          <select id="assignBus" required>
+            <option value="">Select bus</option>
+          </select>
+
+          <label for="assignRoute">Route</label>
+          <input id="assignRoute" placeholder="Enter route name" required>
+
+          <label for="driverEmailInput">Driver email</label>
+          <input id="driverEmailInput" type="email"
+                 placeholder="registered-driver@example.com" required>
+
+          <button class="primary-btn" type="submit">Save assignment</button>
+          <p class="error" id="assignMessage"></p>
+        </form>
+      </section>
+
+    </div>
+
+    <section class="panel">
+      <h2>Bus management</h2>
+      <p>All registered buses, routes and assigned drivers.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bus number</th>
+              <th>Route</th>
+              <th>Driver name</th>
+              <th>Driver email</th>
+            </tr>
+          </thead>
+          <tbody id="busRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="students">
+      <h2>Student management</h2>
+      <p>Complete registered student details.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Student name</th>
+              <th>USN</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Department</th>
+              <th>Semester</th>
+              <th>Boarding point</th>
+              <th>Assigned bus</th>
+              <th>Assign bus</th>
+            </tr>
+          </thead>
+          <tbody id="studentRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="drivers">
+      <h2>Driver management</h2>
+      <p>Complete registered driver details and bus assignment.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Driver name</th>
+              <th>Registration no.</th>
+              <th>Email</th>
+              <th>Mobile</th>
+              <th>Assigned bus</th>
+            </tr>
+          </thead>
+          <tbody id="driverRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="updates">
+      <h2>Latest driver updates</h2>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Bus</th>
+              <th>Route</th>
+              <th>Driver</th>
+              <th>Status</th>
+              <th>Delay reason</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="updateRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" id="activity">
+      <h2>Student boarding and journey activity</h2>
+      <p>Live activity reported by students and drivers.</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Activity</th>
+              <th>Student / Driver</th>
+              <th>USN</th>
+              <th>Bus</th>
+              <th>Route</th>
+              <th>Boarding point</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="activityRows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p class="error" id="adminMessage"></p>
+
+  </main>
+
+  <script src="common.js"></script>
+  <script src="admin.js?v=ist-fix-1"></script>
+
+</body>
+</html>
